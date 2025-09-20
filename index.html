@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Image Slider</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="slider">
+    <div class="slides">
+      <img src="https://staticg.sportskeeda.com/editor/2025/09/5eb47-17581930768970-1920.jpg" alt="Slide 1">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.hypwngKkX1totzvE2qekrQHaE8?pid=Api&P=0&h=180" alt="Slide 2">
+      <img src="https://images.loksattaimg.com/2025/08/Rohit-Sharma-virat-kohli-1.jpg" alt="Slide 3">
+      <img src="https://wallpapercave.com/wp/wp7454172.jpg" alt="Slide 4">
+    </div>
+    <div class="buttons">
+      <button data-dir="-1">Prev</button>
+      <button data-dir="1">Next</button>
+    </div>
+  </div>
+
+<script>
+let i = 0; // current slide index
+let slides = document.querySelector(".slides");
+let total = slides.children.length; // number of slides
+
+// function to show a specific slide
+function showSlide(n) {
+  // wrap index (so it loops infinitely)
+  i = (n + total) % total;
+
+  // move slides container
+  slides.style.transform = `translateX(${-i * 100}%)`;
+}
+
+//  event listeners to all buttons
+document.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    // data-dir should be "1" (next) or "-1" (previous)
+    let direction = parseInt(button.dataset.dir, 10);
+    showSlide(i + direction);
+  });
+});
+</script>
+
+</body>
+</html>

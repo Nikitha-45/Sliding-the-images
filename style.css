@@ -1,0 +1,58 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: wheat;
+ 
+}
+
+.slider {
+  position: relative;
+  max-width: 500px;
+  max-height: 800px;
+  overflow: hidden;
+  border-radius: 10px;
+  
+}
+
+.slides {
+  display: flex;
+  transition: .5s;
+}
+
+.slides img {
+  width: 100%;
+  flex: 0 0 100%;
+ 
+}
+
+.buttons {
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;        
+  display: flex;
+  justify-content: space-between;
+ 
+  padding:  10px;
+}
+
+button {
+  border: none;
+  padding: 8px 16px;
+  background-color: blue;
+  border-radius: 5px;
+  color: azure;
+  
+  
+}
+
+button:hover {
+  background: rgba(0, 0, 0, .9);
+}
